@@ -42,7 +42,9 @@ private void ShowMemberHome()
                 var debit = monthDebits.FirstOrDefault(d => d.TipoDoacaoId == type.Id);
                 var stateText = debit == null ? "Disponível" : debit.StatusName;
                 var stateColor = debit?.StatusName switch { "Pago" => Color.FromArgb("#208B69"), "Rejeitado" => Color.FromArgb("#C95050"), "Em aberto" => Color.FromArgb("#BE8423"), _ => Teal };
-                var row = new Grid { ColumnDefinitions = Columns(Star, 110), ColumnSpacing = 8, Children = { new VerticalStackLayout { Spacing = 3, Children = { Label(type.Nome, 14, Ink, true), Label(type.Descricao ?? "Contribuição mensal", 11, Muted) } }, Label(stateText, 11, stateColor, true, 0, TextAlignment.End) } };
+                var campaignDetails = new VerticalStackLayout { Spacing = 3, Children = { Label(type.Nome, 14, Ink, true) } };
+                if (!IsCompactLayout) campaignDetails.Add(Label(type.Descricao ?? "Contribuição mensal", 11, Muted));
+                var row = new Grid { ColumnDefinitions = Columns(Star, 110), ColumnSpacing = 8, Children = { campaignDetails, Label(stateText, 11, stateColor, true, 0, TextAlignment.End) } };
                 row.SetColumn(row.Children[1], 1);
                 var campaign = Card(row);
                 if (debit == null)

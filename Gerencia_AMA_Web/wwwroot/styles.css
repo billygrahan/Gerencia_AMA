@@ -42,3 +42,266 @@
 .account-popover>button span{width:18px;text-align:center;font-size:15px}
 .account-popover>button.logout-item{color:#be514b}.account-popover>button.logout-item:hover{background:#fff1ef;color:#b33f3a}
 @media(max-width:760px){.period{min-width:178px;grid-template-columns:28px minmax(90px,1fr) 28px;gap:4px}.period input{text-align:center}.account-popover{left:auto;right:0;width:min(280px,calc(100vw - 34px))}}
+
+/* Responsive sizing and the compact single-month dashboard. */
+html{font-size:16px}
+body{font-size:15px;overflow-x:hidden}
+.nav button{font-size:14px}
+.nav-label{font-size:11px}
+.subheading{font-size:14px}
+.panel-title{font-size:17px}
+.panel-note,.stat-label,.stat-hint{font-size:12px}
+.stat-value{font-size:28px}
+.field,.select,.form-field input,.form-field select{font-size:13px}
+th{font-size:10px}
+td{font-size:13px}
+.person strong,.profile strong{font-size:13px}
+.person small,.profile small{font-size:11px}
+.badge{font-size:11px}
+.current-month-summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 17px;margin-bottom:14px;border:1px solid #dcecea;border-radius:14px;background:#f7fcfb}
+.current-month-summary>div:first-child{display:grid;gap:4px}
+.current-month-summary strong{font:800 17px Manrope}
+.current-month-summary span{font-size:12px;color:var(--muted)}
+.month-summary-values{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;color:var(--muted);font-size:12px}
+.month-summary-values b{color:var(--ink);font-size:14px;margin-right:3px}
+.month-filter{display:flex;align-items:center;gap:8px}
+.month-filter label{font-size:12px;color:var(--muted);font-weight:700}
+.selected-month-card{width:100%;min-height:0}
+.selected-month-card .month-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.panel-actions{display:flex;justify-content:flex-end;margin-top:16px}
+
+@media (min-width:761px) and (max-width:1100px){
+  .layout{grid-template-columns:220px minmax(0,1fr)}
+  .sidebar{padding:22px 12px;gap:26px}
+  .main{padding:24px 24px 45px}
+  .topbar{align-items:flex-start}
+  .top-actions{flex-wrap:wrap;justify-content:flex-end}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .selected-month-card .month-items{grid-template-columns:1fr}
+}
+
+@media (max-width:760px){
+  .main{padding:16px 12px 32px}
+  .topbar{display:grid;grid-template-columns:1fr;gap:14px}
+  .topbar>div:first-child{min-width:0}
+  .top-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
+  .top-actions .period{min-width:0;width:100%;grid-template-columns:30px minmax(0,1fr) 30px}
+  .top-actions>.btn{font-size:12px;padding:10px 12px;white-space:nowrap}
+  .top-actions>.btn:after{content:none}
+  .heading{font-size:25px}
+  .subheading{font-size:13px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{min-width:0;padding:13px 12px}
+  .stat-value{font-size:22px;overflow-wrap:anywhere}
+  .stat-label,.stat-hint{font-size:11px}
+  .panel{padding:14px 12px;margin-bottom:12px}
+  .panel-head{display:grid;grid-template-columns:1fr;gap:12px}
+  .month-filter{width:100%}
+  .month-filter .select{flex:1;min-width:0}
+  .current-month-summary{display:grid;gap:13px;padding:13px}
+  .month-summary-values{justify-content:space-between;gap:8px}
+  .month-summary-values span{font-size:11px}
+  .month-summary-values b{font-size:13px}
+  .selected-month-card .month-items{grid-template-columns:1fr}
+  .selected-month-card .month-item{font-size:12px;padding:2px 0}
+  .selected-month-card .month-state{font-size:10px}
+  .panel-actions{justify-content:stretch}
+  .panel-actions .btn{width:100%}
+  .toolbar{display:grid;grid-template-columns:1fr;width:100%}
+  .toolbar .search{min-width:0;width:100%}
+  .toolbar .select{width:100%}
+  .table-wrap{overflow-x:auto}
+  .form-grid{gap:11px}
+  .modal-backdrop{padding:10px}
+  .modal{border-radius:16px}
+  .modal-head,.modal-body{padding-left:17px;padding-right:17px}
+  .modal-foot{padding:0 17px 17px;flex-wrap:wrap}
+  .modal-foot .btn{flex:1;min-width:120px}
+  .admin-shortcuts{gap:8px}
+}
+
+/* Mobile-first information hierarchy. Keep actions available without showing every detail at once. */
+@media (max-width:600px){
+  html{font-size:15px}
+  body{font-size:15px;background:#f7faf9}
+  .main{padding:14px 12px 28px}
+  .topbar{margin-bottom:14px;gap:12px}
+  .topbar>div:first-child{gap:9px!important}
+  .menu-toggle{width:36px;height:36px;font-size:17px}
+  .eyebrow{font-size:9px;letter-spacing:.11em}
+  .heading{font-size:22px;letter-spacing:-.03em}
+  .subheading{display:none}
+  .top-actions{grid-template-columns:1fr}
+  .top-actions>.btn{width:100%;min-height:42px}
+  .period{min-height:42px}
+  .period input{font-size:14px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+  .stats .stat:nth-child(n+3){display:none}
+  .stat{padding:12px;border-radius:14px}
+  .stat-icon{display:none}
+  .stat-label{font-size:11px;line-height:1.35}
+  .stat-value{font-size:21px;margin:6px 0 2px}
+  .stat-hint{font-size:10px;line-height:1.3}
+  .admin-shortcuts button:nth-child(n+2){display:none}
+  .admin-shortcuts{margin-bottom:12px}
+  .admin-shortcuts button{min-height:62px}
+  .panel{border-radius:14px;padding:13px 11px;margin-bottom:12px;box-shadow:0 5px 18px #153d4508}
+  .panel-head{margin-bottom:11px}
+  .panel-title{font-size:16px}
+  .panel-note,.legend{display:none}
+  .current-month-summary{margin-bottom:10px;padding:11px;border-radius:12px}
+  .current-month-summary strong{font-size:16px}
+  .current-month-summary span{font-size:11px}
+  .month-summary-values{gap:4px}
+  .month-summary-values span{font-size:10px}
+  .month-summary-values b{font-size:12px}
+  .month-filter label{font-size:11px}
+  .month-filter .select{min-height:40px;font-size:13px}
+  .selected-month-card{padding:12px 10px}
+  .selected-month-card .month-top{margin-bottom:8px}
+  .selected-month-card .month-name{font-size:15px}
+  .selected-month-card .month-count{font-size:11px}
+  .selected-month-card .month-items{gap:0}
+  .selected-month-card .month-item{min-height:39px;padding:7px 0;border-bottom:1px solid #edf2f1;font-size:13px}
+  .selected-month-card .month-item:last-child{border-bottom:0}
+  .selected-month-card .month-state{font-size:10px}
+  .panel-actions{margin-top:11px}
+  .panel-actions .btn{min-height:40px}
+  .toolbar{gap:7px}
+  .field,.select{min-height:42px;padding:9px 10px;font-size:13px}
+  .mobile-row{padding:12px;border-radius:12px}
+  .mobile-row-top{align-items:flex-start}
+  .mobile-row-meta{margin-top:9px}
+  .mobile-row-meta .btn{min-height:36px;padding:8px 11px}
+  .person strong{font-size:13px}
+  .person small{font-size:10px}
+  .badge{font-size:10px;padding:5px 8px}
+  .login-wrap{padding:16px}
+  .login-card{width:min(100%,390px);padding:24px 20px;border-radius:18px}
+  .login-card h1{font-size:25px}
+  .login-card p{font-size:14px;line-height:1.5}
+  .login-card .btn{min-height:44px;font-size:14px}
+}
+
+@media (min-width:601px) and (max-width:900px){
+  html{font-size:16px}
+  .main{padding:22px 24px 42px}
+  .subheading{font-size:13px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-value{font-size:25px}
+  .current-month-summary{align-items:flex-start}
+  .month-summary-values{max-width:55%}
+  .selected-month-card .month-items{grid-template-columns:1fr 1fr}
+  .table-wrap{overflow-x:auto}
+}
+
+/* Final readability pass: keep the interface spacious while making every label legible. */
+html{font-size:17px}
+body{font-size:17px}
+.nav-label{font-size:12px}
+.nav button{font-size:15px;padding:13px 14px}
+.brand strong{font-size:19px}
+.brand small{font-size:10px}
+.eyebrow{font-size:12px}
+.heading{font-size:clamp(27px,3vw,36px)}
+.subheading{font-size:16px}
+.period{min-width:270px;grid-template-columns:36px minmax(170px,1fr) 36px}
+.period button{width:34px;height:34px;font-size:21px}
+.period input{width:100%;font-size:16px;min-width:170px}
+.btn{font-size:15px;padding:13px 18px;min-height:46px}
+.stat{padding:21px 22px}
+.stat-label{font-size:14px}
+.stat-value{font-size:32px}
+.stat-hint{font-size:13px}
+.panel{padding:24px}
+.panel-title{font-size:19px}
+.panel-note{font-size:14px}
+.field,.select,.form-field input,.form-field select{font-size:15px;min-height:46px}
+.month-filter{gap:10px}
+.month-filter label{font-size:14px}
+.month-filter .select{width:245px;min-width:245px}
+.current-month-summary strong{font-size:20px}
+.current-month-summary span,.month-summary-values{font-size:14px}
+.month-summary-values b{font-size:16px}
+.month-name{font-size:15px}
+.month-count{font-size:13px}
+.month-item{font-size:14px}
+.month-state{font-size:13px}
+.legend{font-size:13px}
+th{font-size:11px}
+td{font-size:15px}
+.person strong{font-size:15px}
+.person small{font-size:13px}
+.badge{font-size:13px;padding:6px 10px}
+.form-field label{font-size:14px}
+.modal-head h2{font-size:23px}
+.modal-head p{font-size:14px}
+.modal-body{font-size:15px}
+.detail-tile small{font-size:12px}
+.detail-tile strong{font-size:15px}
+.proof-status{font-size:13px;font-weight:700}
+.proof-status.attached{color:var(--teal)}
+.proof-status.pending{color:#8a999e}
+.proof-empty{color:#8a999e;font-size:14px}
+
+@media (max-width:900px){
+  .period{min-width:250px;grid-template-columns:34px minmax(155px,1fr) 34px}
+  .period input{min-width:155px}
+}
+
+/* Keep the month view focused on the selected competence on compact screens. */
+@media (min-width:601px) and (max-width:900px){
+  .stats .stat:nth-child(n+3),
+  .admin-shortcuts button:nth-child(n+2){display:none}
+  .panel-note{display:none}
+  .selected-month-card .month-items{grid-template-columns:1fr}
+}
+
+.brand-logo{width:41px;height:41px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 6px 15px #087f7825}
+.login-card .brand-logo{width:52px;height:52px;border-radius:17px}
+
+@media (max-width:600px){
+  html{font-size:16px}
+  body{font-size:16px}
+  .main{padding:16px 13px 30px}
+  .eyebrow{font-size:11px}
+  .heading{font-size:27px}
+  .top-actions{gap:9px}
+  .period{min-width:0;min-height:48px;grid-template-columns:32px minmax(0,1fr) 32px;padding:7px}
+  .period button{width:32px;height:32px}
+  .period input{min-width:0;width:100%;font-size:15px}
+  .top-actions>.btn{font-size:14px;min-height:48px;padding:10px 12px}
+  .stat{padding:15px 14px}
+  .stat-label{font-size:13px}
+  .stat-value{font-size:25px}
+  .stat-hint{font-size:12px}
+  .panel{padding:16px 13px}
+  .panel-title{font-size:19px}
+  .panel-note{font-size:13px}
+  .month-filter{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;width:100%}
+  .month-filter label{font-size:13px}
+  .month-filter .select{width:100%;min-width:0;font-size:15px}
+  .current-month-summary{padding:14px}
+  .current-month-summary strong{font-size:19px}
+  .current-month-summary span,.month-summary-values{font-size:13px}
+  .month-summary-values{gap:7px}
+  .month-summary-values b{font-size:15px}
+  .selected-month-card .month-item{font-size:15px;min-height:44px;padding:8px 0}
+  .selected-month-card .month-state{font-size:12px}
+  .panel-actions .btn{font-size:15px}
+  .field,.select{font-size:15px;min-height:46px}
+  .mobile-row{padding:15px}
+  .mobile-row .person strong{font-size:15px}
+  .mobile-row .person small{font-size:13px}
+  .mobile-row-meta .btn{font-size:14px}
+  .badge{font-size:12px}
+  .proof-status{font-size:13px}
+  .proof-empty{font-size:14px}
+  .login-card h1{font-size:29px}
+  .login-card p{font-size:16px}
+  .login-card .form-field label{font-size:15px}
+  .login-card input{font-size:16px;min-height:48px}
+  .login-card .btn{font-size:15px;min-height:48px}
+  .modal-head h2{font-size:22px}
+  .modal-head p{font-size:14px}
+}

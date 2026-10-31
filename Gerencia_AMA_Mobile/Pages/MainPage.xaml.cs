@@ -14,6 +14,7 @@ public partial class MainPage : ContentPage
     private string _search = "";
     private DateTime _selectedMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
     private bool _showingTreasury;
+    private bool IsCompactLayout => DeviceDisplay.MainDisplayInfo.Width / DeviceDisplay.MainDisplayInfo.Density <= 900;
 
     public MainPage() { InitializeComponent(); ShowSplash(); }
 

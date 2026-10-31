@@ -6,7 +6,7 @@ public partial class MainPage
 {
 private async void ShowSplash()
     {
-        var logo = new Image { Source = "dotnet_bot.png", HeightRequest = 116, WidthRequest = 116, Aspect = Aspect.AspectFit, Opacity = 0 };
+        var logo = new Image { Source = "Logo_AMA.jpeg", HeightRequest = 150, WidthRequest = 150, Aspect = Aspect.AspectFit, Opacity = 0 };
         var name = new Label { Text = "AMA", FontSize = 31, FontAttributes = FontAttributes.Bold, TextColor = Ink, HorizontalTextAlignment = TextAlignment.Center, Opacity = 0 };
         var subtitle = new Label { Text = "GESTÃO DE DOAÇÕES", FontSize = 11, CharacterSpacing = 2.1, TextColor = Muted, HorizontalTextAlignment = TextAlignment.Center, Opacity = 0 };
         Root.Children.Clear(); Root.BackgroundColor = Colors.White;
