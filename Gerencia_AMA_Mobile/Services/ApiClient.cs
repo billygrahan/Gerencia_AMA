@@ -31,6 +31,24 @@ public sealed class ApiClient
         return result;
     }
 
+    public async Task<LoginResult> LoginWithGoogle(string idToken)
+    {
+        var response = await _http.PostAsJsonAsync("api/Auth/google", new { idToken });
+        if (!response.IsSuccessStatusCode) throw new ApiException(await ReadError(response));
+        var result = await response.Content.ReadFromJsonAsync<LoginResult>(JsonOptions) ?? throw new ApiException("Resposta de login inválida.");
+        AccessToken = result.AccessToken; RefreshToken = result.RefreshToken; CurrentUser = result.Usuario;
+        _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", AccessToken);
+        return result;
+    }
+
+    public async Task<string> GetGoogleClientId()
+    {
+        var response = await _http.GetAsync("api/Auth/google/config");
+        if (!response.IsSuccessStatusCode) throw new ApiException(await ReadError(response));
+        using var document = await response.Content.ReadFromJsonAsync<JsonDocument>(JsonOptions) ?? throw new ApiException("Configuração do Google inválida.");
+        return document.RootElement.GetProperty("clientId").GetString() ?? throw new ApiException("Client ID do Google não configurado.");
+    }
+
     public async Task Register(string nome, string email, string senha)
     {
         var response = await _http.PostAsJsonAsync("api/Auth/register", new { nome, email, senha });

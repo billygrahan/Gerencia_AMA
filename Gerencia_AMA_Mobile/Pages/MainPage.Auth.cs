@@ -32,6 +32,18 @@ private void ShowLogin()
         var login = Button("Entrar", Teal);
         login.Clicked += async (_, _) => await Run(async () => { await ViewModel.Api.Login(email.Text?.Trim() ?? "", password.Text ?? ""); await LoadHome(); });
         body.Add(login);
+        var google = Button("G  Entrar com Google", Colors.White, Ink);
+        google.BorderColor = Color.FromArgb("#DCE7EA");
+        google.BorderWidth = 1;
+        google.Clicked += async (_, _) => await Run(async () =>
+        {
+            var clientId = await ViewModel.Api.GetGoogleClientId();
+            var idToken = await MainActivity.SignInWithGoogleAsync(clientId);
+            if (string.IsNullOrWhiteSpace(idToken)) return;
+            await ViewModel.Api.LoginWithGoogle(idToken);
+            await LoadHome();
+        });
+        body.Add(google);
         var register = LinkButton("Criar minha conta"); register.Clicked += async (_, _) => await ShowRegister(); body.Add(register);
         body.Add(new Label { Text = "Suas contribuições, em um só lugar.", FontSize = 12, TextColor = Muted, HorizontalTextAlignment = TextAlignment.Center, Margin = new Thickness(0, 28, 0, 0) });
         Root.Children.Clear(); Root.Children.Add(new ScrollView { Content = body });

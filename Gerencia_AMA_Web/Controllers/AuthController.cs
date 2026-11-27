@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using Google.Apis.Auth;
+using System.Security.Cryptography;
 
 namespace ApiTesourariaAMA.Controllers;
 
@@ -23,6 +25,16 @@ public class AuthController : ControllerBase
         _context = context;
         _tokenService = tokenService;
         _monthlyDebitGenerator = monthlyDebitGenerator;
+    }
+
+    [HttpGet("google/config")]
+    [AllowAnonymous]
+    public IActionResult ConfiguracaoGoogle()
+    {
+        var clientId = Environment.GetEnvironmentVariable("GOOGLE_CLIENT_ID");
+        return string.IsNullOrWhiteSpace(clientId)
+            ? Problem("O login com Google não está configurado no servidor.", statusCode: StatusCodes.Status503ServiceUnavailable)
+            : Ok(new { clientId });
     }
 
     /// <summary>
@@ -74,6 +86,50 @@ public class AuthController : ControllerBase
         var usuarioResponse = new UsuarioResponseDto(usuario.Id, usuario.Nome, usuario.Email, usuario.Perfil);
 
         return Ok(new AuthResponseDto(accessToken, refreshToken, DateTime.UtcNow.AddMinutes(15), usuarioResponse));
+    }
+
+    [HttpPost("google")]
+    [AllowAnonymous]
+    public async Task<IActionResult> LoginComGoogle([FromBody] GoogleLoginDto dto)
+    {
+        var clientId = Environment.GetEnvironmentVariable("GOOGLE_CLIENT_ID");
+        if (string.IsNullOrWhiteSpace(clientId))
+            return Problem("O login com Google não está configurado no servidor.", statusCode: StatusCodes.Status503ServiceUnavailable);
+
+        GoogleJsonWebSignature.Payload payload;
+        try
+        {
+            payload = await GoogleJsonWebSignature.ValidateAsync(dto.IdToken, new GoogleJsonWebSignature.ValidationSettings
+            {
+                Audience = new[] { clientId }
+            });
+        }
+        catch (InvalidJwtException)
+        {
+            return Unauthorized(new { erro = "Token do Google inválido ou expirado." });
+        }
+
+        if (!payload.EmailVerified || string.IsNullOrWhiteSpace(payload.Email))
+            return Unauthorized(new { erro = "A conta Google precisa ter um e-mail verificado." });
+
+        var email = payload.Email.Trim().ToLowerInvariant();
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email.ToLower() == email);
+        if (usuario == null)
+        {
+            usuario = new Usuario
+            {
+                Nome = string.IsNullOrWhiteSpace(payload.Name) ? email.Split('@')[0] : payload.Name.Trim(),
+                Email = email,
+                Senha = BCrypt.Net.BCrypt.HashPassword(Convert.ToBase64String(RandomNumberGenerator.GetBytes(32))),
+                Perfil = PerfilUsuario.Membro
+            };
+            _context.Usuarios.Add(usuario);
+            await _context.SaveChangesAsync();
+        }
+
+        await _monthlyDebitGenerator.TryEnsureDueDebitsAsync();
+        var response = await CriarSessaoAsync(usuario);
+        return Ok(response);
     }
 
     /// <summary>
@@ -156,5 +212,19 @@ public class AuthController : ControllerBase
 
         await _context.SaveChangesAsync();
         return NoContent();
+    }
+
+    private async Task<AuthResponseDto> CriarSessaoAsync(Usuario usuario)
+    {
+        var accessToken = _tokenService.GerarAccessToken(usuario);
+        var refreshToken = _tokenService.GerarRefreshToken();
+        usuario.RefreshToken = refreshToken;
+        usuario.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
+        await _context.SaveChangesAsync();
+        return new AuthResponseDto(
+            accessToken,
+            refreshToken,
+            DateTime.UtcNow.AddMinutes(15),
+            new UsuarioResponseDto(usuario.Id, usuario.Nome, usuario.Email, usuario.Perfil));
     }
 }

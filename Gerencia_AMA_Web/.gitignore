@@ -5,6 +5,8 @@
 
 # dotenv files
 .env
+GoogleOAuth.env
+GoogleOAuth.local.env
 
 # User-specific files
 *.rsuser

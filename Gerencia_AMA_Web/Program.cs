@@ -9,7 +9,31 @@ using Microsoft.OpenApi;
 using ApiTesourariaAMA.Models;
 using ApiTesourariaAMA.Enums;
 
+LoadLocalGoogleOAuthEnvironment();
 var builder = WebApplication.CreateBuilder(args);
+
+static void LoadLocalGoogleOAuthEnvironment()
+{
+    var file = new[] {
+        Path.Combine(AppContext.BaseDirectory, "GoogleOAuth.env"),
+        Path.Combine(Directory.GetCurrentDirectory(), "GoogleOAuth.env"),
+        Path.Combine(Directory.GetCurrentDirectory(), "Gerencia_AMA_Web", "GoogleOAuth.env")
+    }.FirstOrDefault(File.Exists);
+    if (file is null) return;
+
+    foreach (var line in File.ReadLines(file))
+    {
+        var trimmed = line.Trim();
+        if (trimmed.Length == 0 || trimmed.StartsWith('#')) continue;
+        var separator = trimmed.IndexOf('=');
+        if (separator <= 0) continue;
+
+        var key = trimmed[..separator].Trim();
+        var value = trimmed[(separator + 1)..].Trim().Trim('"');
+        if (Environment.GetEnvironmentVariable(key) is null)
+            Environment.SetEnvironmentVariable(key, value);
+    }
+}
 
 // 1. Configurar Banco de Dados SQLite (Forçando a assinatura com tipo genérico)
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -21,6 +45,8 @@ var cloudinaryAccount = new Account(
     builder.Configuration["Cloudinary:ApiKey"],
     builder.Configuration["Cloudinary:ApiSecret"]
 );
+
+
 var cloudinary = new Cloudinary(cloudinaryAccount);
 builder.Services.AddSingleton(cloudinary);
 

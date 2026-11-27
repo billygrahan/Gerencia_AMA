@@ -6,6 +6,7 @@ namespace ApiTesourariaAMA.Services;
 
 public class CloudinaryService
 {
+    private const int MaxImageDimension = 2000;
     private readonly Cloudinary _cloudinary;
 
     public CloudinaryService(Cloudinary cloudinary)
@@ -36,7 +37,13 @@ public class CloudinaryService
             uploadParams = new ImageUploadParams
             {
                 File = new FileDescription(arquivo.FileName, stream),
-                Folder = "comprovantes_igreja"
+                Folder = "comprovantes_igreja",
+                Transformation = new Transformation()
+                    .Width(MaxImageDimension)
+                    .Height(MaxImageDimension)
+                    .Crop("limit")
+                    .Quality("auto:eco")
+                    .FetchFormat("webp")
             };
         }
 

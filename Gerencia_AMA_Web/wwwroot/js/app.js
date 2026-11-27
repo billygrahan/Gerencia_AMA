@@ -1,4 +1,4 @@
-import {api,login,register,currentUser,clearSession} from './api.js';
+import {api,login,loginWithGoogle,googleConfig,register,currentUser,clearSession} from './api.js';
 import {root,escapeHtml,toast,modal,activeInMonth} from './ui.js';
 import {renderCalendar} from './calendar.js';
 import {renderDonations} from './donations.js';
@@ -11,9 +11,21 @@ window.amaState=state;
 const admin=user=>String(user?.perfil)==='2'||String(user?.perfil).toLowerCase()==='tesoureiro';
 
 function loginScreen(){
-  root.innerHTML=`<main class="login-wrap"><form class="login-card" id="login"><div class="brand"><img class="brand-logo" src="/images/Logo_AMA.jpeg" alt="Logo AMA"><div><strong>AMA</strong><small>GESTÃO DE DOAÇÕES</small></div></div><h1>Bem-vindo de volta</h1><p>Entre para acompanhar suas contribuições${state.me&&admin(state.me)?' e acessar a tesouraria':''}.</p><div class="form-field"><label>E-mail</label><input name="email" type="email" required autocomplete="username" placeholder="seu@email.com"></div><div class="form-field"><label>Senha</label><input name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha"></div><button class="btn">Entrar</button><button type="button" class="btn ghost register-link" id="register">Criar minha conta</button></form></main>`;
+  root.innerHTML=`<main class="login-wrap"><form class="login-card" id="login"><div class="brand"><img class="brand-logo" src="/images/Logo_AMA.jpeg" alt="Logo AMA"><div><strong>AMA</strong><small>GESTÃO DE DOAÇÕES</small></div></div><h1>Bem-vindo de volta</h1><p>Entre para acompanhar suas contribuições${state.me&&admin(state.me)?' e acessar a tesouraria':''}.</p><div class="form-field"><label>E-mail</label><input name="email" type="email" required autocomplete="username" placeholder="seu@email.com"></div><div class="form-field"><label>Senha</label><input name="senha" type="password" required autocomplete="current-password" placeholder="Sua senha"></div><button class="btn">Entrar</button><button type="button" class="google-login" id="googleLogin" aria-label="Entrar com Google" title="Entrar com Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.24a4.49 4.49 0 0 1-1.95 2.95v2.45h3.16c1.85-1.7 2.9-4.2 2.9-7.27z"/><path fill="#34A853" d="M12 21.67c2.64 0 4.86-.87 6.48-2.36l-3.16-2.45c-.87.58-1.98.93-3.32.93-2.55 0-4.71-1.72-5.49-4.04H3.25v2.53A9.79 9.79 0 0 0 12 21.67z"/><path fill="#FBBC05" d="M6.51 13.75A5.89 5.89 0 0 1 6.2 12c0-.61.11-1.2.31-1.75V7.72H3.25A9.79 9.79 0 0 0 2.2 12c0 1.55.37 3.02 1.05 4.28l3.26-2.53z"/><path fill="#EA4335" d="M12 6.21c1.44 0 2.73.5 3.75 1.49l2.81-2.81C16.85 3.2 14.64 2.33 12 2.33a9.79 9.79 0 0 0-8.75 5.39l3.26 2.53C7.29 7.93 9.45 6.21 12 6.21z"/></svg></button><button type="button" class="btn ghost register-link" id="register">Criar minha conta</button></form></main>`;
   root.querySelector('#login').onsubmit=async e=>{e.preventDefault();const form=new FormData(e.currentTarget);try{await login(form.get('email'),form.get('senha'));await render()}catch(err){toast(err.message)}};
   root.querySelector('#register').onclick=openRegistration;
+  setupGoogleLogin();
+}
+
+async function setupGoogleLogin(){
+  try{
+    const config=await googleConfig();
+    if(!window.google?.accounts?.id)return;
+    window.google.accounts.id.initialize({client_id:config.clientId,callback:async response=>{
+      try{await loginWithGoogle(response.credential);await render()}catch(error){toast(error.message)}
+    }});
+    document.querySelector('#googleLogin').onclick=()=>window.google.accounts.id.prompt();
+  }catch(error){toast(error.message||'Não foi possível carregar o login com Google.');}
 }
 
 function openRegistration(){

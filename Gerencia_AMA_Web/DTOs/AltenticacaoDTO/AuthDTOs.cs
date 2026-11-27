@@ -22,3 +22,8 @@ public record AuthResponseDto(
     DateTime Expiration,
     UsuarioResponseDto Usuario
 );
+
+public record GoogleLoginDto(
+    [Required(ErrorMessage = "O token do Google é obrigatório.")]
+    string IdToken
+);

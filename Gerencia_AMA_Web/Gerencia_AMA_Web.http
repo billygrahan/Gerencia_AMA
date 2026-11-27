@@ -1,5 +1,16 @@
 @Gerencia_AMA_Web_HostAddress = http://localhost:5192
 
+### Obter configuração pública do Google Identity Services
+GET {{Gerencia_AMA_Web_HostAddress}}/api/Auth/google/config
+
+### Login/cadastro com um ID token emitido pelo Google
+POST {{Gerencia_AMA_Web_HostAddress}}/api/Auth/google
+Content-Type: application/json
+
+{
+  "idToken": "cole-aqui-um-id-token-do-google"
+}
+
 GET {{Gerencia_AMA_Web_HostAddress}}/weatherforecast/
 Accept: application/json
 
